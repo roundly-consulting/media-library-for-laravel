@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use RoundlyConsulting\MediaLibrary\DataTransferObjects\RgbaImage;
 use RoundlyConsulting\MediaLibrary\Placeholders\BlurHashEncoder;
@@ -49,6 +50,11 @@ function mediaContractImage(int $width, int $height, bool $alpha): RgbaImage
 }
 
 it('matches the schema contract fixture', function (): void {
+    // The fixture is the SQLite schema the Rust twin compares against; other engines report it differently.
+    if (DB::connection()->getDriverName() !== 'sqlite') {
+        $this->markTestSkipped('The schema fixture is the SQLite dump.');
+    }
+
     $tables = [];
 
     foreach (['media', 'media_uploads'] as $table) {
