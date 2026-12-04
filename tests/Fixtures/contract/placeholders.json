@@ -1,0 +1,61 @@
+{
+    "image": "pixel (x, y) = [255x/(w-1), 255y/(h-1), 255(x+y)/(w+h-2), alpha ? 255-200x/(w-1) : 255], integer division",
+    "vectors": [
+        {
+            "width": 8,
+            "height": 8,
+            "alpha": false,
+            "thumbhash": "HwgSBx6Ah4eAh4d4iHiIiIeHOD/1gI8H",
+            "blurhash": "LyI5Ys31fNxuumRofSnPfNfSfRfP",
+            "blurhash_3x3": "KyI5Ys31fNumRofSfNfSfR",
+            "thumbhash_decoded": {
+                "width": 32,
+                "height": 32,
+                "sha256": "614b0e700530e94e601b189f4466a1683cb7e66eb5b138ab270af062df120edc"
+            },
+            "blurhash_decoded_8x6": "ab3e1b35f4a4abc63e51eae6a9be54ec314fab0c9f6fbbb5c7d69174d96345e4"
+        },
+        {
+            "width": 16,
+            "height": 9,
+            "alpha": false,
+            "thumbhash": "HwgSFJyAh4eBiIeIeId/cAj4eA==",
+            "blurhash": "L$Hx.+2%wzoyuoR.jujGf#fRfQfQ",
+            "blurhash_3x3": "K$Hx.+2%wzuoR.juf#fRfQ",
+            "thumbhash_decoded": {
+                "width": 32,
+                "height": 18,
+                "sha256": "ac1c42805051ad474f62a1621831d59f00c4b2615a409e87004dfd362b6acaa8"
+            },
+            "blurhash_decoded_8x6": "c8bd0ee4b118f6edbb1ff5211e3fbf765bca8dce10392c4a1a8b6ae544512eea"
+        },
+        {
+            "width": 9,
+            "height": 16,
+            "alpha": true,
+            "thumbhash": "3LeJCxA5UlCIeHdRrxf1io94iIiHiHg=",
+            "blurhash": "L$H_*,33n~xtqIV{fRi{gLfkfQfk",
+            "blurhash_3x3": "K$H_*,33n~qIV{fRgLfkfQ",
+            "thumbhash_decoded": {
+                "width": 19,
+                "height": 32,
+                "sha256": "289a43485a144f17805ec6c30cb6e91a21345fcd477bd44ebc367ae6fd103232"
+            },
+            "blurhash_decoded_8x6": "a022ec6fbe14190218e03e31000183ae1b88b77299f700fb10368a6110bb20e6"
+        },
+        {
+            "width": 32,
+            "height": 24,
+            "alpha": true,
+            "thumbhash": "HMiJDJApUXdQeIh35wqFUa/3h4eIeIeIBw==",
+            "blurhash": "L$HewS2jwzX5l?WGjue;gKfkfQfj",
+            "blurhash_3x3": "K$HewS2jwzl?WGjugKfkfQ",
+            "thumbhash_decoded": {
+                "width": 32,
+                "height": 26,
+                "sha256": "951e2c09ef5a3255061225dd6aae7fc02b43b4539cff952103a5b29009ad19d1"
+            },
+            "blurhash_decoded_8x6": "4504de8b0a1579cb47931cdf777c19a7d39350565022ea4a6344bf7cf81f50c8"
+        }
+    ]
+}

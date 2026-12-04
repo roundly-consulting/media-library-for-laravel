@@ -1,0 +1,600 @@
+{
+    "sanitize": [
+        {
+            "in": "photo.jpg",
+            "out": "photo.jpg"
+        },
+        {
+            "in": "Photo Final (1).JPEG",
+            "out": "Photo-Final-(1).JPEG"
+        },
+        {
+            "in": "../../etc/passwd",
+            "out": "passwd"
+        },
+        {
+            "in": "dir\\sub\\file.png",
+            "out": "file.png"
+        },
+        {
+            "in": ".htaccess",
+            "out": "htaccess"
+        },
+        {
+            "in": "shell.php",
+            "out": "shell.php"
+        },
+        {
+            "in": "shell.php.jpg",
+            "out": "shell.php.jpg"
+        },
+        {
+            "in": "page.html",
+            "out": "page.html"
+        },
+        {
+            "in": "image.svg",
+            "out": "image.svg"
+        },
+        {
+            "in": "archive.tar.gz",
+            "out": "archive.tar.gz"
+        },
+        {
+            "in": "noext",
+            "out": "noext"
+        },
+        {
+            "in": "",
+            "out": "file"
+        },
+        {
+            "in": "...",
+            "out": "file"
+        },
+        {
+            "in": "ünïcödé.png",
+            "out": "ünïcödé.png"
+        },
+        {
+            "in": "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.txt",
+            "out": "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.txt"
+        },
+        {
+            "in": "null\u0000byte.png",
+            "out": "nullbyte.png"
+        },
+        {
+            "in": "trailing.",
+            "out": "trailing."
+        },
+        {
+            "in": "x.PHTML",
+            "out": "x.PHTML"
+        },
+        {
+            "in": "script.js",
+            "out": "script.js"
+        },
+        {
+            "in": "notes.txt",
+            "out": "notes.txt"
+        }
+    ],
+    "extension_of": [
+        {
+            "in": "photo.jpg",
+            "out": "jpg"
+        },
+        {
+            "in": "Photo Final (1).JPEG",
+            "out": "jpeg"
+        },
+        {
+            "in": "../../etc/passwd",
+            "out": "/etc/passwd"
+        },
+        {
+            "in": "dir\\sub\\file.png",
+            "out": "png"
+        },
+        {
+            "in": ".htaccess",
+            "out": null
+        },
+        {
+            "in": "shell.php",
+            "out": "php"
+        },
+        {
+            "in": "shell.php.jpg",
+            "out": "jpg"
+        },
+        {
+            "in": "page.html",
+            "out": "html"
+        },
+        {
+            "in": "image.svg",
+            "out": "svg"
+        },
+        {
+            "in": "archive.tar.gz",
+            "out": "gz"
+        },
+        {
+            "in": "noext",
+            "out": null
+        },
+        {
+            "in": "",
+            "out": null
+        },
+        {
+            "in": "...",
+            "out": null
+        },
+        {
+            "in": "ünïcödé.png",
+            "out": "png"
+        },
+        {
+            "in": "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.txt",
+            "out": "txt"
+        },
+        {
+            "in": "null\u0000byte.png",
+            "out": "png"
+        },
+        {
+            "in": "trailing.",
+            "out": null
+        },
+        {
+            "in": "x.PHTML",
+            "out": "phtml"
+        },
+        {
+            "in": "script.js",
+            "out": "js"
+        },
+        {
+            "in": "notes.txt",
+            "out": "txt"
+        }
+    ],
+    "display_name": [
+        {
+            "in": "photo.jpg",
+            "out": "photo.jpg"
+        },
+        {
+            "in": "Photo Final (1).JPEG",
+            "out": "Photo Final (1).JPEG"
+        },
+        {
+            "in": "../../etc/passwd",
+            "out": "../../etc/passwd"
+        },
+        {
+            "in": "dir\\sub\\file.png",
+            "out": "dir\\sub\\file.png"
+        },
+        {
+            "in": ".htaccess",
+            "out": ".htaccess"
+        },
+        {
+            "in": "shell.php",
+            "out": "shell.php"
+        },
+        {
+            "in": "shell.php.jpg",
+            "out": "shell.php.jpg"
+        },
+        {
+            "in": "page.html",
+            "out": "page.html"
+        },
+        {
+            "in": "image.svg",
+            "out": "image.svg"
+        },
+        {
+            "in": "archive.tar.gz",
+            "out": "archive.tar.gz"
+        },
+        {
+            "in": "noext",
+            "out": "noext"
+        },
+        {
+            "in": "",
+            "out": ""
+        },
+        {
+            "in": "...",
+            "out": "..."
+        },
+        {
+            "in": "ünïcödé.png",
+            "out": "ünïcödé.png"
+        },
+        {
+            "in": "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.txt",
+            "out": "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.txt"
+        },
+        {
+            "in": "null\u0000byte.png",
+            "out": "null\u0000byte.png"
+        },
+        {
+            "in": "trailing.",
+            "out": "trailing."
+        },
+        {
+            "in": "x.PHTML",
+            "out": "x.PHTML"
+        },
+        {
+            "in": "script.js",
+            "out": "script.js"
+        },
+        {
+            "in": "notes.txt",
+            "out": "notes.txt"
+        }
+    ],
+    "conform": [
+        {
+            "name": "photo.jpg",
+            "mime": "image/jpeg",
+            "out": "photo.jpg"
+        },
+        {
+            "name": "photo.jpg",
+            "mime": "image/png",
+            "out": "photo.jpg"
+        },
+        {
+            "name": "photo.jpg",
+            "mime": "image/webp",
+            "out": "photo.jpg"
+        },
+        {
+            "name": "photo.jpg",
+            "mime": "image/gif",
+            "out": "photo.jpg"
+        },
+        {
+            "name": "photo.jpg",
+            "mime": "application/pdf",
+            "out": "photo.jpg"
+        },
+        {
+            "name": "photo.jpg",
+            "mime": "text/plain",
+            "out": "photo.jpg"
+        },
+        {
+            "name": "photo.jpg",
+            "mime": "text/html",
+            "out": "photo.jpg"
+        },
+        {
+            "name": "photo.jpg",
+            "mime": "image/svg+xml",
+            "out": "photo.jpg"
+        },
+        {
+            "name": "photo.jpg",
+            "mime": "application/octet-stream",
+            "out": "photo.jpg"
+        },
+        {
+            "name": "photo.jpg",
+            "mime": null,
+            "out": "photo.jpg"
+        },
+        {
+            "name": "photo.png",
+            "mime": "image/jpeg",
+            "out": "photo.png"
+        },
+        {
+            "name": "photo.png",
+            "mime": "image/png",
+            "out": "photo.png"
+        },
+        {
+            "name": "photo.png",
+            "mime": "image/webp",
+            "out": "photo.png"
+        },
+        {
+            "name": "photo.png",
+            "mime": "image/gif",
+            "out": "photo.png"
+        },
+        {
+            "name": "photo.png",
+            "mime": "application/pdf",
+            "out": "photo.png"
+        },
+        {
+            "name": "photo.png",
+            "mime": "text/plain",
+            "out": "photo.png"
+        },
+        {
+            "name": "photo.png",
+            "mime": "text/html",
+            "out": "photo.png"
+        },
+        {
+            "name": "photo.png",
+            "mime": "image/svg+xml",
+            "out": "photo.png"
+        },
+        {
+            "name": "photo.png",
+            "mime": "application/octet-stream",
+            "out": "photo.png"
+        },
+        {
+            "name": "photo.png",
+            "mime": null,
+            "out": "photo.png"
+        },
+        {
+            "name": "photo",
+            "mime": "image/jpeg",
+            "out": "photo.jpg"
+        },
+        {
+            "name": "photo",
+            "mime": "image/png",
+            "out": "photo.png"
+        },
+        {
+            "name": "photo",
+            "mime": "image/webp",
+            "out": "photo.webp"
+        },
+        {
+            "name": "photo",
+            "mime": "image/gif",
+            "out": "photo.gif"
+        },
+        {
+            "name": "photo",
+            "mime": "application/pdf",
+            "out": "photo.pdf"
+        },
+        {
+            "name": "photo",
+            "mime": "text/plain",
+            "out": "photo.txt"
+        },
+        {
+            "name": "photo",
+            "mime": "text/html",
+            "out": "photo.html"
+        },
+        {
+            "name": "photo",
+            "mime": "image/svg+xml",
+            "out": "photo.svg"
+        },
+        {
+            "name": "photo",
+            "mime": "application/octet-stream",
+            "out": "photo.bin"
+        },
+        {
+            "name": "photo",
+            "mime": null,
+            "out": "photo"
+        },
+        {
+            "name": "shell.php",
+            "mime": "image/jpeg",
+            "out": "shell.jpg"
+        },
+        {
+            "name": "shell.php",
+            "mime": "image/png",
+            "out": "shell.png"
+        },
+        {
+            "name": "shell.php",
+            "mime": "image/webp",
+            "out": "shell.webp"
+        },
+        {
+            "name": "shell.php",
+            "mime": "image/gif",
+            "out": "shell.gif"
+        },
+        {
+            "name": "shell.php",
+            "mime": "application/pdf",
+            "out": "shell.pdf"
+        },
+        {
+            "name": "shell.php",
+            "mime": "text/plain",
+            "out": "shell.txt"
+        },
+        {
+            "name": "shell.php",
+            "mime": "text/html",
+            "out": "shell.html"
+        },
+        {
+            "name": "shell.php",
+            "mime": "image/svg+xml",
+            "out": "shell.svg"
+        },
+        {
+            "name": "shell.php",
+            "mime": "application/octet-stream",
+            "out": "shell.bin"
+        },
+        {
+            "name": "shell.php",
+            "mime": null,
+            "out": "shell.bin"
+        },
+        {
+            "name": "doc.PDF",
+            "mime": "image/jpeg",
+            "out": "doc.PDF"
+        },
+        {
+            "name": "doc.PDF",
+            "mime": "image/png",
+            "out": "doc.PDF"
+        },
+        {
+            "name": "doc.PDF",
+            "mime": "image/webp",
+            "out": "doc.PDF"
+        },
+        {
+            "name": "doc.PDF",
+            "mime": "image/gif",
+            "out": "doc.PDF"
+        },
+        {
+            "name": "doc.PDF",
+            "mime": "application/pdf",
+            "out": "doc.PDF"
+        },
+        {
+            "name": "doc.PDF",
+            "mime": "text/plain",
+            "out": "doc.PDF"
+        },
+        {
+            "name": "doc.PDF",
+            "mime": "text/html",
+            "out": "doc.PDF"
+        },
+        {
+            "name": "doc.PDF",
+            "mime": "image/svg+xml",
+            "out": "doc.PDF"
+        },
+        {
+            "name": "doc.PDF",
+            "mime": "application/octet-stream",
+            "out": "doc.PDF"
+        },
+        {
+            "name": "doc.PDF",
+            "mime": null,
+            "out": "doc.PDF"
+        },
+        {
+            "name": "page.html",
+            "mime": "image/jpeg",
+            "out": "page.jpg"
+        },
+        {
+            "name": "page.html",
+            "mime": "image/png",
+            "out": "page.png"
+        },
+        {
+            "name": "page.html",
+            "mime": "image/webp",
+            "out": "page.webp"
+        },
+        {
+            "name": "page.html",
+            "mime": "image/gif",
+            "out": "page.gif"
+        },
+        {
+            "name": "page.html",
+            "mime": "application/pdf",
+            "out": "page.pdf"
+        },
+        {
+            "name": "page.html",
+            "mime": "text/plain",
+            "out": "page.txt"
+        },
+        {
+            "name": "page.html",
+            "mime": "text/html",
+            "out": "page.html"
+        },
+        {
+            "name": "page.html",
+            "mime": "image/svg+xml",
+            "out": "page.svg"
+        },
+        {
+            "name": "page.html",
+            "mime": "application/octet-stream",
+            "out": "page.bin"
+        },
+        {
+            "name": "page.html",
+            "mime": null,
+            "out": "page.bin"
+        },
+        {
+            "name": "x.jpeg",
+            "mime": "image/jpeg",
+            "out": "x.jpeg"
+        },
+        {
+            "name": "x.jpeg",
+            "mime": "image/png",
+            "out": "x.jpeg"
+        },
+        {
+            "name": "x.jpeg",
+            "mime": "image/webp",
+            "out": "x.jpeg"
+        },
+        {
+            "name": "x.jpeg",
+            "mime": "image/gif",
+            "out": "x.jpeg"
+        },
+        {
+            "name": "x.jpeg",
+            "mime": "application/pdf",
+            "out": "x.jpeg"
+        },
+        {
+            "name": "x.jpeg",
+            "mime": "text/plain",
+            "out": "x.jpeg"
+        },
+        {
+            "name": "x.jpeg",
+            "mime": "text/html",
+            "out": "x.jpeg"
+        },
+        {
+            "name": "x.jpeg",
+            "mime": "image/svg+xml",
+            "out": "x.jpeg"
+        },
+        {
+            "name": "x.jpeg",
+            "mime": "application/octet-stream",
+            "out": "x.jpeg"
+        },
+        {
+            "name": "x.jpeg",
+            "mime": null,
+            "out": "x.jpeg"
+        }
+    ]
+}
