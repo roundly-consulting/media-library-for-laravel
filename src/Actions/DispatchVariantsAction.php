@@ -53,7 +53,8 @@ final class DispatchVariantsAction
             $this->generateVariants->execute($media, $sync, reportFailures: true);
         }
 
-        if ($queued !== []) {
+        // A draft has no owner for the job to resolve its variants on: binding it queues them.
+        if ($queued !== [] && $media->draft_token === null) {
             $this->dispatch($media, $queued, $queue);
             $this->syncRecordedVariants($media);
         }

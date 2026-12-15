@@ -174,3 +174,17 @@ it('applies model-level variants targeted at a bucket', function (): void {
     // 'watermark' is declared in registerMediaVariants() and targets the 'covers' bucket.
     expect($media->hasGeneratedVariant('watermark'))->toBeTrue();
 });
+
+it('queues a draft\'s variants when it is bound, not into a job that finds no owner', function (): void {
+    config()->set('media.queue_variants_by_default', true);
+    Bus::fake();
+
+    $user = userWithVariants();
+    $draft = $user->addMedia(__DIR__.'/../files/wide.png')->asDraft()->toMediaBucket('covers');
+
+    Bus::assertNotDispatched(GenerateVariantsJob::class);
+
+    $bound = $user->attachDraftMedia((string) $draft->draft_token, 'covers');
+
+    Bus::assertDispatched(GenerateVariantsJob::class, fn (GenerateVariantsJob $job): bool => $job->mediaId === $bound->getKey());
+});

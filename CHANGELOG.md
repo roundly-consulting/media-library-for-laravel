@@ -10,6 +10,8 @@ All notable changes to `media-library-for-laravel` are documented in this file. 
 
 - `MediaLibrary::fake()` refuses a ticket past `media.direct_uploads.max_pending_per_owner` with
   `TooManyPendingDirectUploads`, counted over the tickets it issued, as the real manager does.
+- A draft's queued variants are queued when it is bound, instead of into a job that finds no
+  owner and renders nothing.
 
 ## 2.2.0 - 2026-11-11
 
