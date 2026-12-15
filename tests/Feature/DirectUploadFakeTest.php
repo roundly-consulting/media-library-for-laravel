@@ -8,6 +8,7 @@ use RoundlyConsulting\MediaLibrary\Exceptions\DirectUploadNotFound;
 use RoundlyConsulting\MediaLibrary\Exceptions\DirectUploadsNotSupported;
 use RoundlyConsulting\MediaLibrary\Exceptions\DirectUploadTargetMismatch;
 use RoundlyConsulting\MediaLibrary\Exceptions\FileUnacceptableForBucket;
+use RoundlyConsulting\MediaLibrary\Exceptions\TooManyPendingDirectUploads;
 use RoundlyConsulting\MediaLibrary\Facades\MediaLibrary;
 use RoundlyConsulting\MediaLibrary\MediaLibraryManager;
 use RoundlyConsulting\MediaLibrary\Models\Media;
@@ -129,4 +130,29 @@ it('honours an expected owner and bucket like the real manager, without spending
         ->and(MediaLibrary::adoptUpload($global->token)->bucket_name)->toBe('library');
 
     $this->fake->assertUploadAdopted('gallery', $owner);
+});
+
+it('refuses a ticket past the pending quota, as the real manager does', function (): void {
+    config()->set('media.direct_uploads.max_pending_per_owner', 1);
+    $owner = fakeUploader();
+    $actor = fakeUploader('Actor');
+
+    $first = MediaLibrary::for($owner)->upload('a.png', 5)->toMediaBucket('gallery');
+    MediaLibrary::upload('b.png', 5)->forActor($actor)->toBucket('library');
+
+    expect(fn () => MediaLibrary::for($owner)->upload('c.png', 5)->toMediaBucket('gallery'))
+        ->toThrow(function (TooManyPendingDirectUploads $refused) use ($owner): void {
+            expect($refused->limit)->toBe(1)->and($refused->holder?->is($owner))->toBeTrue();
+        })
+        ->and(fn () => MediaLibrary::upload('d.png', 5)->forActor($actor)->toBucket('library'))
+        ->toThrow(function (TooManyPendingDirectUploads $refused) use ($actor): void {
+            expect($refused->holder?->is($actor))->toBeTrue();
+        });
+
+    // An aborted or adopted ticket no longer counts.
+    MediaLibrary::abortUpload($first->token);
+    $second = MediaLibrary::for($owner)->upload('c.png', 5)->toMediaBucket('gallery');
+    MediaLibrary::adoptUpload($second->token);
+
+    expect(MediaLibrary::for($owner)->upload('e.png', 5)->toMediaBucket('gallery')->token)->not->toBe('');
 });

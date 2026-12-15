@@ -4,6 +4,13 @@ All notable changes to `media-library-for-laravel` are documented in this file. 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `MediaLibrary::fake()` refuses a ticket past `media.direct_uploads.max_pending_per_owner` with
+  `TooManyPendingDirectUploads`, counted over the tickets it issued, as the real manager does.
+
 ## 2.2.0 - 2026-11-11
 
 ### Added

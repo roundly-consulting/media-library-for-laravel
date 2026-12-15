@@ -25,6 +25,7 @@ use RoundlyConsulting\MediaLibrary\Exceptions\DiskDoesNotExist;
 use RoundlyConsulting\MediaLibrary\Exceptions\DraftMediaExpired;
 use RoundlyConsulting\MediaLibrary\Exceptions\DraftMediaNotFound;
 use RoundlyConsulting\MediaLibrary\Exceptions\FileUnacceptableForBucket;
+use RoundlyConsulting\MediaLibrary\Exceptions\TooManyPendingDirectUploads;
 use RoundlyConsulting\MediaLibrary\Facades\MediaLibrary;
 use RoundlyConsulting\MediaLibrary\MediaLibraryManager;
 use RoundlyConsulting\MediaLibrary\Models\Media;
@@ -85,8 +86,9 @@ final class MediaLibraryFake extends MediaLibraryManager
 
     /**
      * Records the upload instead of signing it: the URL is `https://fake.test/uploads/{ulid}` and
-     * no ticket row is written. The bucket's cap and declared type are still checked, and direct
-     * uploads must be enabled, exactly as for the real manager.
+     * no ticket row is written. The bucket's cap, the declared type and the pending quota (over the
+     * tickets this fake issued) are still checked, and direct uploads must be enabled, exactly as
+     * for the real manager.
      */
     public function issueUpload(DirectUploadState $state): DirectUpload
     {
@@ -110,6 +112,8 @@ final class MediaLibraryFake extends MediaLibraryManager
         if ($state->declaredType !== null && ! BucketValidationRules::acceptsMimeType($bucket, $state->declaredType)) {
             throw FileUnacceptableForBucket::mimeType($state->declaredType, $state->bucket);
         }
+
+        $this->ensureQuota($state);
 
         $disk = $this->disks()->resolveOriginalDisk($state->diskOverride, $bucket);
         $id = strtolower((string) Str::ulid());
@@ -746,6 +750,41 @@ final class MediaLibraryFake extends MediaLibraryManager
         $media->bucket_name = $bucket;
         $media->model_type = $to?->getMorphClass();
         $media->model_id = $to?->getKey();
+    }
+
+    /**
+     * The real quota over the tickets this fake issued: pending ones per owner, or per actor when
+     * the ticket names no saved owner (a draft's). Adopted and aborted tickets no longer count.
+     */
+    private function ensureQuota(DirectUploadState $state): void
+    {
+        $owner = $this->quotaOwner($state);
+        $holder = $owner ?? $state->actor;
+
+        if ($holder === null) {
+            return;
+        }
+
+        $pending = 0;
+
+        foreach ($this->tickets as $token => $issued) {
+            $counted = $owner !== null ? $this->quotaOwner($issued) : $issued->actor;
+
+            if (! isset($this->adopted[$token]) && $counted !== null && $counted->is($holder)) {
+                $pending++;
+            }
+        }
+
+        $max = MediaConfig::maxPendingUploads();
+
+        if ($pending >= $max) {
+            throw TooManyPendingDirectUploads::make($max, $holder);
+        }
+    }
+
+    private function quotaOwner(DirectUploadState $state): ?Model
+    {
+        return $state->draft || ! $state->owner instanceof Model ? null : $state->owner;
     }
 
     private function ownerKey(?Model $model): ?string
