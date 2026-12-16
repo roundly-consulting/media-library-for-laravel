@@ -366,7 +366,7 @@ final class StoredFiles
         }
 
         $storage = Storage::disk($disk);
-        $remaining = array_values($storage->allFiles($directory));
+        $remaining = $storage->allFiles($directory);
 
         if ($remaining !== [] && (! $this->isOwnDirectory($media, $directory) || $this->referencedOriginals($disk, $remaining) !== [])) {
             return;
