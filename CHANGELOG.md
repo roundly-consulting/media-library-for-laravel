@@ -6,6 +6,8 @@ All notable changes to `media-library-for-laravel` are documented in this file. 
 
 ## Unreleased
 
+## 2.2.1 - 2026-12-16
+
 ### Fixed
 
 - `MediaLibrary::fake()` refuses a ticket past `media.direct_uploads.max_pending_per_owner` with
